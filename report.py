@@ -21,6 +21,45 @@ def outcome(r):
             "Ready to pay." if r["final"] == "Approve" else "Tell the vendor it won't be paid, and why.")
 
 
+def headline(r):
+    """What a clerk needs to know at a glance: a few words, and one short line of detail."""
+    if r["final"] == "Could not read":
+        return "File could not be read", r["reason"]
+    if r["final"] != r["decision"]:
+        return f"{DECISIONS[r['final']]} by a reviewer", r["review"]["note"]
+    if r["decision"] == "Approve":
+        if r["lump_sum"]:
+            return "Total matches the order", "One lump sum, so items and prices could not be checked."
+        return ("Small difference, within tolerance", r["reason"]) if r["noted"] else ("Matches the order", "Vendor, items, quantities, prices and total are all correct.")
+    c = next(c for c in r["checks"] if c["result"] == r["decision"])  # the first check that led to this decision
+    check, says, order = c["check"], rules.show(c["invoice"], c["unit"]), rules.show(c["order"], c["unit"])
+    kind, _, item = check.partition(": ")
+    higher = c["unit"] and not c["difference"].startswith("-")
+    if check == "Approved vendor":
+        return ("Vendor is not approved", f"{r['vendor']} is not on the approved list.") if r["decision"] == "Reject" else ("Not sure which vendor this is", c["reason"])
+    if check == "Duplicate":
+        return "Duplicate invoice", f"Same invoice as {c['order']} ({r['copy_of']})."
+    if check == "Purchase order":
+        title = "No PO number" if says == "Not printed" else "PO number problem"
+        return title, f"Looks like {r['suggested'][0]}. Please confirm." if len(r["suggested"]) == 1 else c["reason"]
+    if check in ("Invoice number", "Invoice date", "Total"):
+        detail = f"Worked out from the lines: {rules.rupees(r['amount'])}." if check == "Total" and r["amount"] else c["next_step"]
+        return f"{check} {'is missing' if says == 'Missing' else 'cannot be read'}", detail
+    if kind == "Unit price":
+        return f"Price is {'higher' if higher else 'lower'} than the order", f"{item}: billed at {says}, ordered at {order}."
+    if kind == "Quantity" and c["unit"]:
+        return "Billed for more than was ordered", f"{item}: {says} billed, {order} left on the order."
+    if check == "Item is on the order":
+        return "Item is not on the order", f"{says} is not on {r['order'] or 'the order'}."
+    if "can't be read" in c["reason"]:
+        return "Part of the page cannot be read", c["reason"]
+    if kind.startswith("Line ") or check in ("Lines add up to the subtotal", "Subtotal + tax = total"):
+        return "The sums don't add up", f"Printed as {says}, but it comes to {order}." if c["unit"] else c["reason"]
+    if check == "Total at order prices":
+        return f"Total is {'higher' if higher else 'lower'} than the order", f"Billed {says}, order price is {order}."
+    return "Needs a closer look", c["reason"]
+
+
 def as_json(file, reading, result=None):
     """One invoice in the fixed format. A field that is missing or unreadable is null, and unreadable ones are named."""
     number = lambda x: None if x is None else float(x)

@@ -246,37 +246,37 @@ def open_invoice(run, file):
     st.switch_page(RESULTS, query_params={"run": str(run), "file": file} if file else {"run": str(run)})
 
 
+GROUPS = [("Hold", "Needs your decision", "Something doesn't match. Review each one."), ("Could not read", "Could not be read", "Check the file, or ask for it again."),
+          ("Reject", "Do not pay", "Rejected by the checks or by a reviewer."), ("Approve", "Ready to pay", "Matches the order.")]
+
+
 def summary(run):
+    """One card per group, then one line about the orders."""
     sums = report.totals(run)
-    left, right = st.container(key="summary").columns(2, gap="large")
-    shown = {d: v for d, v in sums["invoices"].items() if v[0] or d != "Could not read"}
-    bar = "".join(f'<span style="flex:{n};background:var(--{LOOK[d]}-bar)" title="{n} {WORDS[d].lower()}"></span>' for d, (n, _) in shown.items() if n)
-    rows = [[Html(f'<span class="key" style="background:var(--{LOOK[d]}-bar)"></span>{WORDS[d]}'), n, rules.rupees(v)] for d, (n, v) in shown.items()]
-    left.html(f'<div class="bar">{bar}</div>' + table(["Invoices", sums["invoice_count"], "Value"], rows, numbers=(1, 2)))
-    matched = sums["orders"]["Matched"][0]
-    bar = f'<span style="flex:{matched};background:var(--ink)" title="{matched} matched"></span><span style="flex:{sums["order_count"] - matched};background:var(--line)" title="{sums["order_count"] - matched} unmatched"></span>'
-    rows = [[s if s == "Matched" else f"Unmatched: {s.lower()}", n, rules.rupees(v)] for s, (n, v) in sums["orders"].items() if n or s != "Partly invoiced"]
-    right.html(f'<div class="bar">{bar}</div>' + table(["Orders", sums["order_count"], rules.rupees(sums["order_value"])], rows, numbers=(1, 2)))
+    cards = "".join(f'<div class="card {LOOK[d]}-top"><b>{sums["invoices"][d][0]}</b><span>{title}</span><span class="muted">{rules.rupees(sums["invoices"][d][1])}</span></div>'
+                    for d, title, _ in GROUPS if sums["invoices"][d][0] or d != "Could not read")
+    n = {s: count for s, (count, _) in sums["orders"].items()}
+    line = [f"{n['Matched']} of {sums['order_count']} orders are matched", f"{n['Needs review']} have an invoice waiting for you" if n["Needs review"] else "",
+            f"{n['Partly invoiced']} are partly invoiced" if n["Partly invoiced"] else "", f"{n['No invoice']} have no invoice yet" if n["No invoice"] else ""]
+    st.html(f'<div class="cards">{cards}</div><p class="orders-line">{", ".join(filter(None, line))}.</p>')
 
 
 def invoice_list(run):
-    results = sorted(run["results"], key=lambda r: ["Hold", "Could not read", "Reject", "Approve"].index(r["final"]))
-    counts = {d: sum(r["final"] == d for r in results) for d in WORDS}
-    choices = ["All"] + [d for d in ("Hold", "Approve", "Reject", "Could not read") if counts[d]]
-    shown = st.segmented_control("Show", choices, default="All", required=True, label_visibility="collapsed",
-                                 format_func=lambda d: f"All {len(results)}" if d == "All" else f"{WORDS[d]} {counts[d]}")
-    st.container(key="row_head").columns([12, 1])[0].html('<div class="items-head"><span>Decision</span><span>Vendor and invoice</span><span class="po">Order</span><span class="num">Total</span><span class="why">Reason</span></div>')
-    for r in results:
-        if shown not in ("All", r["final"]):
+    for decision, title, hint in GROUPS:
+        group = [r for r in run["results"] if r["final"] == decision]
+        if not group:
             continue
-        with st.container(key=f"row_{r['file']}"):
-            wide, narrow = st.columns([12, 1], vertical_alignment="center")
-            po = r["order"] or (r["suggested"][0] + "?" if len(r["suggested"]) == 1 else "None")
-            total = rules.rupees(r["total"]) if r["total"] else "Not readable" if r["amount"] else ""
-            wide.html(f'<div class="item"><span>{tag(r["final"])}</span><span><b>{cell(r["vendor"] or "Unknown")}</b><span class="muted">{cell(r["invoice_number"] or "No number")}, {cell(r["file"])}</span></span>'
-                      f'<span class="po">{cell(po)}</span><span class="num">{total}</span><span class="why">{cell(report.outcome(r)[0])}</span></div>')
-            if narrow.button("Open", key=f"open_{r['file']}"):
-                open_invoice(run["id"], r["file"])
+        st.html(f'<div class="group {LOOK[decision]}-side"><b>{title} ({len(group)})</b> <span class="muted">{hint}</span></div>')
+        for r in group:
+            with st.container(key=f"row_{r['file']}"):
+                wide, narrow = st.columns([12, 1], vertical_alignment="center")
+                what, detail = report.headline(r)
+                po = r["order"] or "no order"
+                wide.html(f'<div class="item"><span><b>{cell(what)}</b><span class="muted">{cell(detail)}</span></span>'
+                          f'<span>{cell(r["vendor"] or r["file"])}<br><span class="muted">{cell(r["invoice_number"] or "No number")}, {cell(po)}</span></span>'
+                          f'<span class="num">{rules.rupees(r["amount"]) if r["amount"] else ""}</span></div>')
+                if narrow.button("Review" if decision == "Hold" else "View", key=f"open_{r['file']}", type="primary" if decision == "Hold" else "secondary"):
+                    open_invoice(run["id"], r["file"])
 
 
 def order_list(run):
@@ -338,9 +338,9 @@ def fields_read(reading):
 def invoice_view(run, r):
     waiting = [x["file"] for x in run["results"] if x["final"] == "Hold" and x["file"] != r["file"]]
     with st.container(horizontal=True):
-        if st.button(f"Back to run {run['id']}"):
+        if st.button("Back to all results"):
             open_invoice(run["id"], None)
-        if waiting and st.button(f"Next on hold ({len(waiting)})"):
+        if waiting and st.button(f"Next to review ({len(waiting)})"):
             open_invoice(run["id"], waiting[0])
     page, side = st.columns([5, 7], gap="large")
     saved = next(i for i in run["invoices"] if i["file"] == r["file"])
@@ -351,10 +351,10 @@ def invoice_view(run, r):
         if not shots:
             notice(f"{r['file']} can't be shown, because the file can't be opened.")
     with side:
-        st.title(safe(" ".join(filter(None, [r["vendor"] or "Unknown vendor", r["invoice_number"]]))), anchor=False)
+        st.title(safe(report.headline(r)[0]), anchor=False)
         reason, next_step = report.outcome(r)
-        st.html(f'<div class="verdict {LOOK[r["final"]]}">{tag(r["final"], r["noted"])}<p>{cell(reason)}</p><p class="next">{cell(next_step)}</p></div>')
-        facts = [("Order", r["order"] or ("Suggested: " + ", ".join(r["suggested"]) if r["suggested"] else "None")), ("Invoice date", day(r["date"]) or "Not readable"),
+        st.html(f'<div class="verdict {LOOK[r["final"]]}">{tag(r["final"], r["noted"])}<p>{cell(reason)}</p><p class="next">What to do: {cell(next_step)}</p></div>')
+        facts = [("Vendor", r["vendor"] or "Not readable"), ("Invoice number", r["invoice_number"] or "Missing"), ("Order", r["order"] or ("Suggested: " + ", ".join(r["suggested"]) if r["suggested"] else "None")), ("Invoice date", day(r["date"]) or "Not readable"),
                  ("Printed total", rules.rupees(r["total"]) if r["total"] else "Not readable")]
         facts += [("Calculated total", rules.rupees(r["amount"]))] if r["amount"] and not r["total"] else []
         if r["checks"]:
@@ -362,16 +362,22 @@ def invoice_view(run, r):
         log = [a for a in run["actions"] if a["file"] == r["file"]]
         if log:
             st.html(table(["Reviewed", "Action", "Note"], [[when(a["at"]), a["action"], a["note"]] for a in log], codes=(0, 1)))
+        wrong = [c for c in r["checks"] if c["result"] in ("Hold", "Reject")]
+        if wrong:
+            st.subheader("What doesn't match", anchor=False)
+            st.html(table(["", "Invoice says", "Should be", "Difference"], [[c["check"], rules.show(c["invoice"], c["unit"]), rules.show(c["order"], c["unit"]) or "Present and readable",
+                                                                            rules.show(c["difference"], c["unit"], signed=True)] for c in wrong], numbers=(3,), look="plain checks"))
         if r["final"] == "Hold":
             reviewer(run, r)
         if r["checks"]:
-            st.subheader("Checks", anchor=False)
             words = {"Pass": "Pass", "Note": "Pass, noted", "Not checked": Html('<span class="muted">Not checked</span>')}
             rows = [[c["check"], rules.show(c["invoice"], c["unit"]), rules.show(c["order"], c["unit"]), rules.show(c["difference"], c["unit"], signed=True) if c["difference"] not in ("0", "0.00") else "",
                      words.get(c["result"]) or Html(f'<span class="tag {LOOK[c["result"]]}">Fail</span>')] for c in r["checks"]]
-            st.html(table(["Check", "Invoice", "Order or sum", "Difference", "Result"], rows, numbers=(3,), codes=(4,), look="plain checks"))
-            st.subheader("What was read", anchor=False)
-            fields_read(saved["reading"])
+            passed = sum(c["result"] in ("Pass", "Note") for c in r["checks"])
+            with st.expander(f"All {len(rows)} checks ({passed} passed)"):
+                st.html(table(["Check", "Invoice", "Order or sum", "Difference", "Result"], rows, numbers=(3,), codes=(4,), look="plain checks"))
+            with st.expander("Everything read from the page"):
+                fields_read(saved["reading"])
             with st.expander("As JSON"):
                 st.json(report.as_json(r["file"], saved["reading"], r))
 
@@ -394,8 +400,8 @@ def results_page():
     row = next(h for h in history if h["id"] == number)
     heading = st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="bottom")
     top = heading.container(width="stretch")
-    top.title(f"Results of run {number}")
-    top.write(f"{when(run['started'])}, {safe(row['source'])}, read with {'Claude on this computer' if run['mode'] == 'claude' else 'the API'} ({run['model']})"
+    top.title("Results")
+    top.caption(f"Run {number}, {when(run['started'])}, {safe(row['source'])}, read with {'Claude' if run['mode'] == 'claude' else reader.SERVICE}"
               + (", checked against earlier runs." if run["memory"] else "."))
     if not run["results"]:
         return notice("This run has no results. " + {"Running": "It is still going; the Run screen shows it live."}.get(pipeline.state(row), "It stopped before the end, so run it again."))
@@ -403,7 +409,7 @@ def results_page():
     heading.download_button("JSON", json.dumps(every, indent=2, ensure_ascii=False), f"invoice_run_{number}.json", "application/json")
     heading.download_button("Excel report", report.workbook(run), f"invoice_run_{number}.xlsx", type="primary")
     summary(run)
-    invoices, differences, orders = st.tabs(["Invoices", "Unmatched", "Orders"])
+    invoices, differences, orders = st.tabs(["Invoices", "All differences", "Orders"])
     with invoices:
         invoice_list(run)
     with differences:
