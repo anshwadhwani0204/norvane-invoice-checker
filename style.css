@@ -149,9 +149,9 @@ table.board td.wait { background: var(--wait); } table.board td.no { background:
   .runs span:nth-child(n+3):not(:last-child) { display: none; }
   [data-testid="stLayoutWrapper"]:has(> .st-key-page) { position: static; }
 }
+@media (max-aspect-ratio: 5/4) { .stApp:has(.st-key-gate) { background-position: 42% 0; } }  /* square and tall windows: keep the paper off the title */
 @media (max-width: 640px) {
   /* no room beside the words: keep the plain side of the picture */
   [class*="st-key-hero_"] { background-position: 24% 50%; animation: none; }
-  .stApp:has(.st-key-gate) { background-position: 42% 0; }
 }
 @media (prefers-reduced-motion: reduce) { .busy::before, [class*="st-key-hero_"] { animation: none; } }
