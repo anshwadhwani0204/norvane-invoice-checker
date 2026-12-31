@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+# Buttons and links are ink, not colour: colour is kept for decisions.
+primaryColor = "#26302D"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F5F4"
+textColor = "#1D2221"
+linkColor = "#26302D"
+borderColor = "#CFD5D2"
+showWidgetBorder = true
+baseRadius = "4px"
+baseFontSize = 16
+# Chosen because clerks compare codes all day: 0 and O, 1 and l, 8 and B are easy to tell apart.
+font = "'Atkinson Hyperlegible Next':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#F3F5F4"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 60

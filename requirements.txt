@@ -1,0 +1,9 @@
+# the app
+streamlit==1.69.0
+pypdfium2==5.4.0
+openpyxl==3.1.5
+jsonschema==4.26.0
+google-genai==3.12.0
+anthropic==2.25.0
+# only for drawing the test invoices
+reportlab==5.0.1

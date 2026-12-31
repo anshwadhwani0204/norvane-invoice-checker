@@ -1,0 +1,11 @@
+# secrets
+.streamlit/secrets.toml
+.env
+# made while running
+data/
+__pycache__/
+.venv/
+.DS_Store
+# local only
+.claude/
+testing/gemini_images/

@@ -1,0 +1,1094 @@
+{
+ "totals": {
+  "invoices": 15,
+  "approved": 7,
+  "approved_value": "328653.60",
+  "held": 6,
+  "rejected": 2,
+  "orders": 13,
+  "orders_value": "765230.00",
+  "matched": 6,
+  "unmatched": 7,
+  "needs_review": 6,
+  "no_invoice": 1
+ },
+ "invoices": [
+  {
+   "n": 1,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Brightloom Packaging Pvt. Ltd.",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "V-101",
+     "status": "read"
+    },
+    "invoice_number": {
+     "text": "BLP/2627/418",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "01 Dec 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2601",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Corrugated box, 12x10x8 in",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "2,000",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "18.50",
+       "status": "read"
+      },
+      "amount": {
+       "text": "37,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "37,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "6,660.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "43,660.00",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": false,
+   "order": "PO-2601",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Everything matches"
+  },
+  {
+   "n": 2,
+   "kind": "worn",
+   "fields": {
+    "vendor_name": {
+     "text": "Brightloom Packaging Pvt. Ltd.",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "V-101",
+     "status": "read"
+    },
+    "invoice_number": {
+     "text": "BLP/2627/4?8",
+     "status": "unreadable"
+    },
+    "invoice_date": {
+     "text": "01 Dec 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2601",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Corrugated box, 12x10x8 in",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "2,000",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "18.50",
+       "status": "read"
+      },
+      "amount": {
+       "text": "37,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "37,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "6,660.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "43,660.00",
+     "status": "read"
+    }
+   },
+   "decision": "Reject",
+   "with_note": false,
+   "order": "PO-2601",
+   "suggest": null,
+   "duplicate_of": 1,
+   "why": "Duplicate of #1"
+  },
+  {
+   "n": 3,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Kavrix Fasteners LLP",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "KF-1187",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "02/12/2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2602",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Hex bolt M8, 50 mm",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "5,000",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "4.60",
+       "status": "read"
+      },
+      "amount": {
+       "text": "23,000.00",
+       "status": "read"
+      }
+     },
+     {
+      "description": {
+       "text": "Nyloc nut M8",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "5,000",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "1.60",
+       "status": "read"
+      },
+      "amount": {
+       "text": "8,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "31,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "5,580.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "36,580.00",
+     "status": "read"
+    }
+   },
+   "decision": "Hold",
+   "with_note": false,
+   "order": "PO-2602",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Bolt price is 4.60, the order says 4.20; 2,360 over"
+  },
+  {
+   "n": 4,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Nimbrook Office Supplies",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "NOS/1226/052",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "3 December 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2603",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "A4 paper, 75 gsm, ream",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "120",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "266.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "31,920.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "31,920.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "5,745.60",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "37,665.60",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": true,
+   "order": "PO-2603",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "141.60 (0.38%) over, within tolerance"
+  },
+  {
+   "n": 5,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Ostrel Electricals Pvt. Ltd.",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "OE-2291",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "25-Nov-2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2604",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "LED panel light, 36 W",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "50",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "1,150.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "57,500.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "57,500.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "CGST 9%",
+      "amount": {
+       "text": "5,175.00",
+       "status": "read"
+      }
+     },
+     {
+      "label": "SGST 9%",
+      "amount": {
+       "text": "5,175.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "67,850.00",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": false,
+   "order": "PO-2604",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Part 1, 30 left on the order"
+  },
+  {
+   "n": 6,
+   "kind": "scanned",
+   "fields": {
+    "vendor_name": {
+     "text": "Ostrel Electricals Pvt. Ltd.",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "OE-2340",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "08-Dec-2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2604",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "LED panel light, 36 W",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "30",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "1,150.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "34,500.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "34,500.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "CGST 9%",
+      "amount": {
+       "text": "3,105.00",
+       "status": "read"
+      }
+     },
+     {
+      "label": "SGST 9%",
+      "amount": {
+       "text": "3,105.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "40,710.00",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": false,
+   "order": "PO-2604",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Order now fully invoiced"
+  },
+  {
+   "n": 7,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Zentrova Freight Services",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "ZFS/DEC/09",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "4th December 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2605",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Pallet storage, November 2026",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "",
+       "status": "not on page"
+      },
+      "unit_price": {
+       "text": "",
+       "status": "not on page"
+      },
+      "amount": {
+       "text": "63,720.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "",
+     "status": "not on page"
+    },
+    "tax": [],
+    "total": {
+     "text": "63,720.00",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": true,
+   "order": "PO-2605",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Total matches, not itemised"
+  },
+  {
+   "n": 8,
+   "kind": "scanned",
+   "fields": {
+    "vendor_name": {
+     "text": "Brightloom Printers LLP",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_date": {
+     "text": "05 Dec 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2606",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Product label roll",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "150",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "340.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "51,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "51,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "9,180.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "60,180.00",
+     "status": "read"
+    }
+   },
+   "decision": "Hold",
+   "with_note": false,
+   "order": "PO-2606",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Invoice number missing"
+  },
+  {
+   "n": 9,
+   "kind": "handwritten",
+   "fields": {
+    "vendor_name": {
+     "text": "Haldrix Calibration Labs",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "HCL-76",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "07/12/2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2607",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Pressure gauge calibration",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "24",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "850.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "20,400.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "20,400.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "3,672.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "24,072.00",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": false,
+   "order": "PO-2607",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Everything matches"
+  },
+  {
+   "n": 10,
+   "kind": "scanned",
+   "fields": {
+    "vendor_name": {
+     "text": "Sarvotek IT Services",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "SIT/26/311",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "09 Dec 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2608",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Laptop maintenance visit",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "10",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "2,400.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "24,000.00",
+       "status": "read"
+      }
+     },
+     {
+      "description": {
+       "text": "Toner cartridge",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "6",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "3,200.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "19,200.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "43,200.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "7,776.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "50,976.00",
+     "status": "read"
+    }
+   },
+   "decision": "Approve",
+   "with_note": false,
+   "order": "PO-2608",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Everything matches"
+  },
+  {
+   "n": 11,
+   "kind": "handwritten",
+   "fields": {
+    "vendor_name": {
+     "text": "Greenmoor Facility Care",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "0457",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "01/12/2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2609",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Housekeeping staff, per day",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "96",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "780.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "74,880.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "74,880.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "13,478.40",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "88,358.40",
+     "status": "read"
+    }
+   },
+   "decision": "Hold",
+   "with_note": false,
+   "order": "PO-2609",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "96 days billed, 90 ordered"
+  },
+  {
+   "n": 12,
+   "kind": "worn",
+   "fields": {
+    "vendor_name": {
+     "text": "Tulsera Chemicals",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "TC-5820",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "10 Dec 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2610",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Degreaser, 20 L can",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "40",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "1,860.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "74,400.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "74,400.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "13,392.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "",
+     "status": "unreadable"
+    }
+   },
+   "decision": "Hold",
+   "with_note": false,
+   "order": "PO-2610",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Total can't be read; lines plus tax come to 87,792.00"
+  },
+  {
+   "n": 13,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Kavrix Fasteners LLP",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "KF-1214",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "11/12/2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "PO-2611",
+     "status": "read"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Allen screw M6",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "8,000",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "2.75",
+       "status": "read"
+      },
+      "amount": {
+       "text": "22,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "22,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "3,960.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "26,950.00",
+     "status": "read"
+    }
+   },
+   "decision": "Hold",
+   "with_note": false,
+   "order": "PO-2611",
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Printed total does not equal lines plus tax"
+  },
+  {
+   "n": 14,
+   "kind": "scanned",
+   "fields": {
+    "vendor_name": {
+     "text": "Nimbrook Office Supplies",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "NOS/1226/071",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "14 December 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "",
+     "status": "not on page"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Office chair, mesh",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "15",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "4,600.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "69,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "69,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "12,420.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "81,420.00",
+     "status": "read"
+    }
+   },
+   "decision": "Hold",
+   "with_note": false,
+   "order": null,
+   "suggest": "PO-2612",
+   "duplicate_of": null,
+   "why": "No PO number; suggest PO-2612"
+  },
+  {
+   "n": 15,
+   "kind": "digital",
+   "fields": {
+    "vendor_name": {
+     "text": "Qwikora Traders",
+     "status": "read"
+    },
+    "vendor_id": {
+     "text": "",
+     "status": "not on page"
+    },
+    "invoice_number": {
+     "text": "QT/889",
+     "status": "read"
+    },
+    "invoice_date": {
+     "text": "12 Dec 2026",
+     "status": "read"
+    },
+    "po_number": {
+     "text": "",
+     "status": "not on page"
+    },
+    "line_items": [
+     {
+      "description": {
+       "text": "Safety gloves, pair",
+       "status": "read"
+      },
+      "quantity": {
+       "text": "200",
+       "status": "read"
+      },
+      "unit_price": {
+       "text": "95.00",
+       "status": "read"
+      },
+      "amount": {
+       "text": "19,000.00",
+       "status": "read"
+      }
+     }
+    ],
+    "subtotal": {
+     "text": "19,000.00",
+     "status": "read"
+    },
+    "tax": [
+     {
+      "label": "GST 18%",
+      "amount": {
+       "text": "3,420.00",
+       "status": "read"
+      }
+     }
+    ],
+    "total": {
+     "text": "22,420.00",
+     "status": "read"
+    }
+   },
+   "decision": "Reject",
+   "with_note": false,
+   "order": null,
+   "suggest": null,
+   "duplicate_of": null,
+   "why": "Vendor not approved, no order"
+  }
+ ]
+}

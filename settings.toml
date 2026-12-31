@@ -1,0 +1,24 @@
+# Every number and choice the app depends on. Change it here, nowhere else.
+
+[rules]
+arithmetic_rupees = 1     # lines, subtotal, tax and total must agree to within this
+amount_percent = 1        # an invoice may differ from the order price by up to this much ...
+amount_rupees = 500       # ... and never by more than this
+gst_percent = 18          # one rate for everything (see ASSUMPTIONS.md)
+
+[reading]
+provider = "gemini"                      # API mode: "gemini" or "anthropic"
+gemini_model = "gemini-3.5-flash-lite"   # needs GEMINI_API_KEY; chosen because the bigger Flash models were overloaded
+anthropic_model = "claude-sonnet-5-6"    # needs ANTHROPIC_API_KEY
+claude_code_model = "sonnet"             # Claude mode: uses your Claude login, no key
+parallel = 5                             # invoices read at the same time
+tries = 6                                # attempts per invoice before "Could not read"
+timeout_seconds = 60
+max_invoices = 30                        # per run, so a public link can't run up a bill
+max_file_mb = 15
+max_pages = 5
+
+[login]
+company = "norvane"
+password = "demo-2026"        # demo only; set APP_PASSWORD on a real site to replace it
+show_demo_login = true        # shows the demo login on the sign-in screen, so reviewers can get in
