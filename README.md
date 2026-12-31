@@ -2,7 +2,7 @@
 
 Reads a folder of vendor invoices, finds the purchase order behind each one, and decides: approve, hold for review, or reject, with a reason in plain English. Built for the accounts payable team of Norvane Appliances Pvt. Ltd., Pune. The company, its vendors and every invoice are invented.
 
-**The idea in one line:** AI copies what is printed on the page. Fixed rules in ordinary code make every decision, so the same reading always gets the same answer and you can see why.
+AI only copies what is printed on the page. Fixed rules in ordinary code make every decision, so the same reading always gets the same answer and you can see why.
 
 ## How it works
 
@@ -68,19 +68,21 @@ Google says free-tier content may be used to improve its products, so only send 
 
 ## Put it online
 
-1. On [share.streamlit.io](https://share.streamlit.io), sign in with GitHub. To let it see a private repository, click your username, then **Settings**, **Linked accounts**, and under Source control **Connect here**.
+You need the code in a GitHub repository you own.
+
+1. On [share.streamlit.io](https://share.streamlit.io), sign in with GitHub. If the repository is private, let Streamlit see it: click your username, then **Settings**, **Linked accounts**, and under Source control **Connect here**.
 2. Click **Create app**, then **Yup, I have an app**. Pick the repository, branch `main` and file `app.py`.
 3. Open **Advanced settings**. Leave Python on 3.12, paste this line into **Secrets** with your own key, and save: `GEMINI_API_KEY = "your key"`
 4. **Make it public:** click **Share** in the app, then **Make this app public**. An app from a private repository is private until you do this, so nobody else could open the link.
 5. Open the link in a private browser window and run one invoice.
 
-What to know about the free host:
+The free host has some limits:
 
-- **It sleeps.** After 12 hours without visitors the app goes to sleep, and the next visitor has to click a button to wake it. Open it yourself before the interview.
-- **It forgets.** Run history and new orders can be lost when it restarts. The app then starts again with the 13 original orders and an empty history. Nothing breaks.
-- **The demo login is public.** It is printed on the sign-in screen so reviewers can get in. To use a private password, add `APP_PASSWORD = "..."` to Secrets.
-- **It is shared.** Everyone with the link sees the same orders and history, and uses your free quota. A run is limited to 30 invoices.
-- **Claude mode is not offered there,** because it needs your login on your computer.
+- After 12 hours without visitors the app goes to sleep, and the next visitor has to click a button to wake it.
+- Run history and new orders can be lost when it restarts. The app then starts again with the 13 original orders and an empty history.
+- The demo login is printed on the sign-in screen so reviewers can get in. To use a private password, add `APP_PASSWORD = "..."` to Secrets.
+- Everyone with the link sees the same orders and history, and uses your free quota. A run is limited to 30 invoices.
+- Claude mode is not offered there, because it needs your login on your computer.
 
 ## Test it
 
@@ -117,7 +119,7 @@ API mode was slow because Google's servers were overloaded that evening (error 5
 | Very hard: close to unreadable for a person too | Claude | 26 of 200 | 173 | 1 | None |
 | | API | 26 of 124 | 24 | **74** | None |
 
-**The two modes fail differently.** On a page it can't read, Claude says so. The small Gemini model guesses, despite being told not to, and its guesses can even add up. None was approved, because the made-up PO numbers, items and prices didn't match an order. That is the reason the rules check every reading against the order instead of trusting the model. (Six of the 16 very hard API pages never got an answer from Google, so they are not counted.)
+On a page it can't read, Claude says so. The small Gemini model guesses, despite being told not to, and its guesses can even add up. None was approved, because the made-up PO numbers, items and prices didn't match an order. That is the reason the rules check every reading against the order instead of trusting the model. (Six of the 16 very hard API pages never got an answer from Google, so they are not counted.)
 
 **What these numbers don't show.** Every page here was drawn by code or made by an image generator, including the handwriting, and real invoices will be messier. The instructions to the model were also written by someone who knew what the first 15 look like. A misread invoice number is the hardest mistake to catch, because no sum depends on it.
 
@@ -128,6 +130,7 @@ Each test writes its numbers, including every mistake, to a file in `testing/`.
 | File | What it does |
 |---|---|
 | `app.py`, `style.css` | The screens |
+| `static/` | The background pictures: a till roll printed with the invented invoices, drawn in Python for this app |
 | `rules.py` | Every decision. No AI in this file |
 | `reader.py` | Opens PDFs and asks a model to copy them, in either mode |
 | `pipeline.py` | One run: read several at a time, then decide one by one |

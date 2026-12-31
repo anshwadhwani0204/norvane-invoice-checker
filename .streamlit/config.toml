@@ -1,20 +1,19 @@
 [theme]
 base = "light"
-# Buttons and links are ink, not colour: colour is kept for decisions.
-primaryColor = "#26302D"
+# Buttons and links are black. Green, amber and red are kept for decisions; blue, pink and lilac are only ever background.
+primaryColor = "#000000"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F5F4"
-textColor = "#1D2221"
-linkColor = "#26302D"
-borderColor = "#CFD5D2"
+secondaryBackgroundColor = "#F2F2F5"
+textColor = "#000000"
+linkColor = "#000000"
+borderColor = "#D9D9E0"
 showWidgetBorder = true
-baseRadius = "4px"
+baseRadius = "14px"
+buttonRadius = "full"
 baseFontSize = 16
-# Chosen because clerks compare codes all day: 0 and O, 1 and l, 8 and B are easy to tell apart.
-font = "'Atkinson Hyperlegible Next':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap"
-
-[theme.sidebar]
-backgroundColor = "#F3F5F4"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+# Codes are set in the mono, where 0 has a slash and can't be taken for O.
+codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
 
 [client]
 toolbarMode = "minimal"
@@ -24,3 +23,5 @@ gatherUsageStats = false
 
 [server]
 maxUploadSize = 60
+# serves the background pictures in static/
+enableStaticServing = true

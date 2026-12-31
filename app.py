@@ -61,6 +61,15 @@ def notice(text):
     st.html(f'<div class="notice" role="status">{re.sub(r"(claude auth login)", r"<code>\1</code>", html.escape(text))}</div>')
 
 
+def hero(picture, title, line=""):
+    """The top of a screen: a big title over static/<picture>.jpg. Returns the space under the title, for buttons."""
+    box = st.container(key=f"hero_{picture}")
+    box.title(title, anchor=False)
+    if line:
+        box.write(line)
+    return box.container(horizontal=True)
+
+
 def when(stamp):
     return datetime.fromisoformat(stamp).strftime("%d %b %Y, %H:%M")
 
@@ -99,14 +108,13 @@ def raise_order(vendors):
 
 
 def orders_page():
-    st.title("Orders")
     try:
         vendors, orders = orders_file.saved()
     except ValueError as problem:
+        hero("orders", "Orders")
         return notice(str(problem))
     total = sum(orders_file.value(o["lines"]) for o in orders.values())
-    st.write(f"{len(orders)} orders worth {rules.rupees(total)} including GST, saved in the database.")
-    with st.container(horizontal=True):
+    with hero("orders", "Orders", f"{len(orders)} orders worth {rules.rupees(total)} including GST, saved in the database."):
         if st.button("Raise an order", type="primary"):
             st.session_state.order_form = st.session_state.get("order_form", 0) + 1  # a fresh, empty form each time
             st.session_state.order_items = 1
@@ -202,12 +210,12 @@ def pick_invoices():
 
 
 def run_page():
-    st.title("Run")
+    hero("run", "Run", "AI copies what is printed on each invoice. Fixed rules then check it against the order.")
     active = st.session_state.get("run")
     active = active if active in pipeline.LIVE else None
     busy = active is not None and not pipeline.LIVE[active]["done"]
     with st.expander("Set up a run", expanded=active is None):
-        left, right = st.columns(2, gap="large")
+        left, right = st.container(key="setup").columns(2, gap="large")
         with left:
             get_files, name = pick_invoices()
         with right:
@@ -253,12 +261,12 @@ GROUPS = [("Hold", "Needs your decision", "Something doesn't match. Review each 
 def summary(run):
     """One card per group, then one line about the orders."""
     sums = report.totals(run)
-    cards = "".join(f'<div class="card {LOOK[d]}-top"><b>{sums["invoices"][d][0]}</b><span>{title}</span><span class="muted">{rules.rupees(sums["invoices"][d][1])}</span></div>'
+    cards = "".join(f'<div class="card {LOOK[d]}"><b>{sums["invoices"][d][0]}</b><span>{title}</span><span class="money">{rules.rupees(sums["invoices"][d][1])}</span></div>'
                     for d, title, _ in GROUPS if sums["invoices"][d][0] or d != "Could not read")
     n = {s: count for s, (count, _) in sums["orders"].items()}
     line = [f"{n['Matched']} of {sums['order_count']} orders are matched", f"{n['Needs review']} have an invoice waiting for you" if n["Needs review"] else "",
             f"{n['Partly invoiced']} are partly invoiced" if n["Partly invoiced"] else "", f"{n['No invoice']} have no invoice yet" if n["No invoice"] else ""]
-    st.html(f'<div class="cards">{cards}</div><p class="orders-line">{", ".join(filter(None, line))}.</p>')
+    st.html(f'<div class="cards lift">{cards}</div><p class="orders-line">{", ".join(filter(None, line))}.</p>')
 
 
 def invoice_list(run):
@@ -266,7 +274,7 @@ def invoice_list(run):
         group = [r for r in run["results"] if r["final"] == decision]
         if not group:
             continue
-        st.html(f'<div class="group {LOOK[decision]}-side"><b>{title} ({len(group)})</b> <span class="muted">{hint}</span></div>')
+        st.html(f'<div class="group"><h2>{title}</h2><b class="{LOOK[decision]}">{len(group)}</b><span class="muted">{hint}</span></div>')
         for r in group:
             with st.container(key=f"row_{r['file']}"):
                 wide, narrow = st.columns([12, 1], vertical_alignment="center")
@@ -274,7 +282,7 @@ def invoice_list(run):
                 po = r["order"] or "no order"
                 wide.html(f'<div class="item"><span><b>{cell(what)}</b><span class="muted">{cell(detail)}</span></span>'
                           f'<span>{cell(r["vendor"] or r["file"])}<br><span class="muted">{cell(r["invoice_number"] or "No number")}, {cell(po)}</span></span>'
-                          f'<span class="num">{rules.rupees(r["amount"]) if r["amount"] else ""}</span></div>')
+                          f'<span class="num money">{rules.rupees(r["amount"]) if r["amount"] else ""}</span></div>')
                 if narrow.button("Review" if decision == "Hold" else "View", key=f"open_{r['file']}", type="primary" if decision == "Hold" else "secondary"):
                     open_invoice(run["id"], r["file"])
 
@@ -351,9 +359,11 @@ def invoice_view(run, r):
         if not shots:
             notice(f"{r['file']} can't be shown, because the file can't be opened.")
     with side:
-        st.title(safe(report.headline(r)[0]), anchor=False)
         reason, next_step = report.outcome(r)
-        st.html(f'<div class="verdict {LOOK[r["final"]]}">{tag(r["final"], r["noted"])}<p>{cell(reason)}</p><p class="next">What to do: {cell(next_step)}</p></div>')
+        with st.container(key=f"verdict_{LOOK[r['final']]}"):
+            st.html(tag(r["final"], r["noted"]))
+            st.title(safe(report.headline(r)[0]), anchor=False)
+            st.html(f'<p>{cell(reason)}</p><p class="next">What to do: {cell(next_step)}</p>')
         facts = [("Vendor", r["vendor"] or "Not readable"), ("Invoice number", r["invoice_number"] or "Missing"), ("Order", r["order"] or ("Suggested: " + ", ".join(r["suggested"]) if r["suggested"] else "None")), ("Invoice date", day(r["date"]) or "Not readable"),
                  ("Printed total", rules.rupees(r["total"]) if r["total"] else "Not readable")]
         facts += [("Calculated total", rules.rupees(r["amount"]))] if r["amount"] and not r["total"] else []
@@ -385,10 +395,9 @@ def invoice_view(run, r):
 def results_page():
     history = store.runs()
     if not history:
-        st.title("Results")
-        st.write("Nothing has been run yet.")
-        if st.button("Set up a run", type="primary"):
-            st.switch_page(RUN)
+        with hero("results", "Results", "Nothing has been run yet."):
+            if st.button("Set up a run", type="primary"):
+                st.switch_page(RUN)
         return
     asked = st.query_params.get("run", "")
     number = int(asked) if asked.isdigit() and any(h["id"] == int(asked) for h in history) else history[0]["id"]
@@ -398,16 +407,13 @@ def results_page():
     if opened:
         return invoice_view(run, opened)
     row = next(h for h in history if h["id"] == number)
-    heading = st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="bottom")
-    top = heading.container(width="stretch")
-    top.title("Results")
-    top.caption(f"Run {number}, {when(run['started'])}, {safe(row['source'])}, read with {'Claude' if run['mode'] == 'claude' else reader.SERVICE}"
+    heading = hero("results", "Results", f"Run {number}, {when(run['started'])}, {safe(row['source'])}, read with {'Claude' if run['mode'] == 'claude' else reader.SERVICE}"
               + (", checked against earlier runs." if run["memory"] else "."))
     if not run["results"]:
         return notice("This run has no results. " + {"Running": "It is still going; the Run screen shows it live."}.get(pipeline.state(row), "It stopped before the end, so run it again."))
     every = [report.as_json(i["file"], i["reading"], i["result"]) for i in run["invoices"]]
-    heading.download_button("JSON", json.dumps(every, indent=2, ensure_ascii=False), f"invoice_run_{number}.json", "application/json")
     heading.download_button("Excel report", report.workbook(run), f"invoice_run_{number}.xlsx", type="primary")
+    heading.download_button("JSON", json.dumps(every, indent=2, ensure_ascii=False), f"invoice_run_{number}.json", "application/json")
     summary(run)
     invoices, differences, orders = st.tabs(["Invoices", "All differences", "Orders"])
     with invoices:
@@ -421,10 +427,10 @@ def results_page():
 # ---- History -----------------------------------------------------------------------------------------------------------
 
 def history_page():
-    st.title("History")
     rows = store.runs()
+    hero("history", "History", f"{len(rows)} run{'' if len(rows) == 1 else 's'}, newest first." if rows else "Every run will be listed here.")
     if not rows:
-        return st.write("Every run will be listed here.")
+        return
     heads = ["Run", "Started", "Invoices from", "Read with", "Invoices", "Approved", "On hold", "Rejected", "Approved value", "Status"]
     line = lambda values, look: Html(f'<div class="runs {look}">' + "".join(f"<span{' class=num' if 4 <= i <= 8 else ''}>{cell(v)}</span>" for i, v in enumerate(values)) + "</div>")
     st.container(key="row_head").columns([12, 1])[0].html(line(heads, "items-head"))
@@ -442,8 +448,7 @@ def history_page():
 # ---- Sign in -----------------------------------------------------------------------------------------------------------
 
 def sign_in():
-    _, middle, _ = st.columns([1, 1.2, 1])
-    with middle:
+    with st.container(key="gate"):
         st.title("Norvane Appliances", anchor=False)
         st.write("Sign in to raise orders and check invoices.")
         with st.form("sign_in"):
@@ -468,11 +473,16 @@ RESULTS = st.Page(results_page, title="Results", url_path="results")
 HISTORY = st.Page(history_page, title="History", url_path="history")
 ORDERS = st.Page(orders_page, title="Orders", url_path="orders")
 
-st.set_page_config(page_title="Invoice checker", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Invoice checker", layout="wide", initial_sidebar_state="collapsed")
 st.html(Path(__file__).with_name("style.css"))
-pages = st.navigation({"Procurement": [ORDERS], "Accounts payable": [RUN, RESULTS, HISTORY]}, position="sidebar" if st.session_state.get("signed_in") else "hidden")
+pages = st.navigation([ORDERS, RUN, RESULTS, HISTORY], position="top" if st.session_state.get("signed_in") else "hidden")
 if st.session_state.get("signed_in"):
-    st.sidebar.button("Sign out", on_click=sign_out)
+    # Open every screen at its top. The number changes with the address, so the script runs again only when the screen does.
+    address = hash((pages.url_path, st.query_params.get("run"), st.query_params.get("file")))
+    st.container(key="jump").html(f"<script>/* {address} */ document.querySelector('[data-testid=stMain]').scrollTo(0, 0)</script>", unsafe_allow_javascript=True)
     pages.run()
+    with st.container(key="foot", horizontal=True, vertical_alignment="center"):
+        st.write("Signed in as Norvane Appliances")
+        st.button("Sign out", on_click=sign_out)
 else:
     sign_in()
